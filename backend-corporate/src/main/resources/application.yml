@@ -1,0 +1,73 @@
+server:
+  port: 8080
+
+spring:
+  main:
+    allow-circular-references: true
+  application:
+    name: braintrainllp-corporate
+
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/braintraindb}
+    username: ${DB_USERNAME:braintrain}
+    password: ${DB_PASSWORD:braintrain123}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+
+  mail:
+    host: ${SMTP_HOST:smtp.gmail.com}
+    port: 587
+    username: ${SMTP_USER:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+
+jwt:
+  secret: ${JWT_SECRET:braintrainllp_corporate_secret_key_32chars_min}
+  expiration: 86400000
+
+app:
+  frontend-url: ${FRONTEND_URL:http://localhost:3000}
+  mvp-api-url: ${MVP_API_URL:http://localhost:8081}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    try-it-out-enabled: true
+    operations-sorter: alpha
+    tags-sorter: alpha
+    display-request-duration: true
+  show-actuator: false
+  packages-to-scan: com.braintrainllp
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.braintrainllp: INFO
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN

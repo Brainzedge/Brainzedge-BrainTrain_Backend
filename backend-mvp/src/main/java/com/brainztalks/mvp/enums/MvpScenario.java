@@ -1,0 +1,9 @@
+package com.brainztalks.mvp.enums;
+
+public enum MvpScenario {
+    AI_RESUME_JOB_MATCHING,
+    TELEMEDICINE_SYMPTOM_CHECKER,
+    MARKETPLACE_SYSTEM,
+    SAAS_SUBSCRIPTION_TOOL,
+    AUTOMATION_WORKFLOW_TOOL
+}

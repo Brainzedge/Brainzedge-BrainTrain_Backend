@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-brand:   #6270f1;
+  --color-accent:  #f97316;
+  --color-surface: #0f1117;
+  --color-card:    #161b27;
+  --color-border:  #1e2535;
+  --color-text:    #e8eaf0;
+  --color-muted:   #8892a4;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-surface); }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-brand); }
+::selection { background: rgba(98,112,241,0.3); color: #fff; }
+
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(98,112,241,0.12) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold text-sm
+           bg-brand-600 text-white hover:bg-brand-500 transition-all duration-200 shadow-lg;
+  }
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium text-sm
+           border border-[#1e2535] text-[#8892a4] hover:border-brand-600 hover:text-white
+           transition-all duration-200;
+  }
+  .card {
+    @apply bg-[#161b27] border border-[#1e2535] rounded-xl p-6;
+  }
+  .section-label {
+    @apply inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium
+           text-brand-400 bg-brand-950 border border-brand-900 mb-4;
+  }
+  .heading-xl {
+    @apply font-bold text-4xl md:text-5xl lg:text-6xl leading-tight tracking-tight text-white;
+  }
+  .heading-lg { @apply font-bold text-3xl md:text-4xl leading-tight text-white; }
+  .heading-md { @apply font-semibold text-xl md:text-2xl text-white; }
+  .input-field {
+    @apply w-full bg-[#0f1117] border border-[#1e2535] rounded-lg px-4 py-3
+           text-sm text-white placeholder:text-[#8892a4]
+           focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600/40
+           transition-colors duration-200;
+  }
+}
